@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BDS Ads Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="sidebar-logo">
+          <div class="brand-mark">BD</div>
+          <div>
+            <p class="brand-name">Better Dog Ads</p>
+            <p class="brand-meta" data-period></p>
+          </div>
+        </div>
+
+        <div class="nav-label">Analytics</div>
+        <button class="nav-item active" data-section="overview"><span data-icon="overview"></span>Overview</button>
+        <button class="nav-item" data-section="actions"><span data-icon="actions"></span>Action Items</button>
+
+        <div class="nav-label">Campaigns</div>
+        <button class="nav-item" data-section="funnel"><span data-icon="funnel"></span>Funnel & Campaigns</button>
+        <button class="nav-item" data-section="asin360"><span data-icon="products"></span>Product / ASIN</button>
+        <button class="nav-item" data-section="placement"><span data-icon="placement"></span>Placement Analysis</button>
+        <button class="nav-item" data-section="searchterms"><span data-icon="search"></span>Search Terms</button>
+        <button class="nav-item" data-section="targets"><span data-icon="key"></span>Targets</button>
+        <button class="nav-item" data-section="purchased"><span data-icon="products"></span>Purchased Products</button>
+        <button class="nav-item" data-section="sbvideo"><span data-icon="video"></span>SB & Videos</button>
+
+        <div class="nav-label">Strategy</div>
+        <button class="nav-item" data-section="bidopt"><span data-icon="bidopt"></span>Bid Optimization</button>
+        <button class="nav-item" data-section="dayparting"><span data-icon="calendar"></span>Dayparting</button>
+        <button class="nav-item" data-section="h10"><span data-icon="key"></span>Hero Keywords</button>
+        <button class="nav-item" data-section="cannibalization"><span data-icon="search"></span>Cannibalization</button>
+        <button class="nav-item" data-section="changelog"><span data-icon="log"></span>Change Log</button>
+        <button class="nav-item" data-section="sources"><span data-icon="link"></span>Sources</button>
+
+        <div class="sidebar-footer">
+          <p>Pull status</p>
+          <strong data-pull-status></strong>
+          <p>Writes</p>
+          <strong data-write-status></strong>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1 data-client></h1>
+            <p data-subtitle></p>
+          </div>
+          <div class="topbar-actions">
+            <input id="globalSearch" type="search" placeholder="Search campaigns, ASINs, terms">
+            <a class="button primary" href="../BDS_ADS_DASHBOARD.md"><span data-icon="log"></span>Markdown</a>
+          </div>
+        </header>
+
+        <section id="section-overview" class="section active">
+          <div class="page-header">
+            <h2>Account Overview</h2>
+            <p>Daily ad snapshot structure for the 8 AM Amazon pull.</p>
+          </div>
+          <div class="overview-controls">
+            <div class="tab-bar" id="overviewFilters">
+              <button class="tab active" data-period="today">Yesterday</button>
+              <button class="tab" data-period="week">This Week</button>
+              <button class="tab" data-period="month">This Month</button>
+            </div>
+            <span id="overviewPeriodLabel" class="period-label"></span>
+          </div>
+          <div id="kpiGrid" class="kpi-grid"></div>
+          <div id="typeCards" class="type-grid"></div>
+          <div class="chart-grid single">
+            <article class="panel">
+              <div class="panel-head"><h3>Daily Spend vs Attributed Sales</h3><span class="pill neutral">Native SVG</span></div>
+              <div id="chartTrend" class="native-chart tall"></div>
+            </article>
+          </div>
+          <div class="chart-grid">
+            <article class="panel">
+              <div class="panel-head"><h3>Spend by Ad Type</h3></div>
+              <div id="chartTypeSpend" class="native-chart"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><h3>Funnel Stage Mix</h3></div>
+              <div id="chartFunnel" class="native-chart"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="section-actions" class="section">
+          <div class="page-header">
+            <h2>Action Items</h2>
+            <p>Ranked work queue with change-log context and approval status.</p>
+          </div>
+          <div class="filter-bar" id="actionFilters">
+            <button class="filter active" data-filter="ALL">All Items</button>
+            <button class="filter" data-filter="NOW">Now</button>
+            <button class="filter" data-filter="NEXT">Next</button>
+            <button class="filter" data-filter="Bridge">Bridge</button>
+            <button class="filter" data-filter="Reviews">Reviews</button>
+            <button class="filter" data-filter="Keywords">Keywords</button>
+            <span id="actionCount" class="count"></span>
+          </div>
+          <div id="actionList" class="action-list"></div>
+        </section>
+
+        <section id="section-funnel" class="section">
+          <div class="page-header">
+            <h2>Funnel & Campaigns</h2>
+            <p>Campaign performance by funnel stage and ad type.</p>
+          </div>
+          <div class="filter-bar period-filters" id="campaignPeriodFilters">
+            <button class="filter active" data-period="last7">Last 7 Days</button>
+            <span id="campaignPeriodLabel" class="count"></span>
+          </div>
+          <div id="funnelCards" class="type-grid"></div>
+          <div class="filter-bar" id="campaignFilters">
+            <button class="filter active" data-filter="ALL">All</button>
+            <button class="filter" data-filter="ToFU">ToFU</button>
+            <button class="filter" data-filter="MoFU">MoFU</button>
+            <button class="filter" data-filter="BoFU">BoFU</button>
+            <button class="filter" data-filter="SP">SP</button>
+            <button class="filter" data-filter="SB">SB</button>
+            <button class="filter" data-filter="SD">SD</button>
+          </div>
+          <div class="panel table-panel"><table><thead><tr><th>Campaign</th><th>Type</th><th>Stage</th><th>Spend</th><th>Sales</th><th>Orders</th><th>ACOS</th><th>ROAS</th></tr></thead><tbody id="campaignRows"></tbody></table></div>
+        </section>
+
+        <section id="section-asin360" class="section">
+          <div class="page-header">
+            <h2>Product / ASIN</h2>
+            <p>Paid performance by product, ready for PDP and keyword overlays.</p>
+          </div>
+          <div class="filter-bar period-filters" id="productPeriodFilters">
+            <button class="filter active" data-period="last7">Last 7 Days</button>
+            <span id="productPeriodLabel" class="count"></span>
+          </div>
+          <div class="chart-grid">
+            <article class="panel"><div class="panel-head"><h3>Spend by Product</h3></div><div id="chartAsinSpend" class="native-chart tall"></div></article>
+            <article class="panel"><div class="panel-head"><h3>ROAS by Product</h3></div><div id="chartAsinRoas" class="native-chart tall"></div></article>
+          </div>
+          <div class="panel table-panel"><table><thead><tr><th>Product</th><th>ASIN</th><th>SKU</th><th>Spend</th><th>Sales</th><th>Orders</th><th>ACOS</th><th>ROAS</th></tr></thead><tbody id="productRows"></tbody></table></div>
+        </section>
+
+        <section id="section-placement" class="section">
+          <div class="page-header">
+            <h2>Placement Analysis</h2>
+            <p>Top-of-Search, Detail Page, Rest of Search, and display context.</p>
+          </div>
+          <div class="filter-bar period-filters" id="placementPeriodFilters">
+            <button class="filter active" data-period="last7">Last 7 Days</button>
+            <span id="placementPeriodLabel" class="count"></span>
+          </div>
+          <div class="chart-grid">
+            <article class="panel"><div class="panel-head"><h3>Spend by Placement</h3></div><div id="chartPlacementSpend" class="native-chart"></div></article>
+            <article class="panel"><div class="panel-head"><h3>ROAS by Placement</h3></div><div id="chartPlacementRoas" class="native-chart"></div></article>
+          </div>
+          <div class="panel table-panel"><table><thead><tr><th>Placement</th><th>Spend</th><th>Sales</th><th>Orders</th><th>ACOS</th><th>ROAS</th></tr></thead><tbody id="placementRows"></tbody></table></div>
+        </section>
+
+        <section id="section-searchterms" class="section">
+          <div class="page-header">
+            <h2>Search Terms & Targets</h2>
+            <p>Top terms, wasted terms, and harvest candidates.</p>
+          </div>
+          <div class="filter-bar period-filters" id="searchPeriodFilters">
+            <button class="filter active" data-period="last7">Last 7 Days</button>
+            <span id="searchPeriodLabel" class="count"></span>
+          </div>
+          <div class="tab-bar" id="searchTabs">
+            <button class="tab active" data-tab="top">Top Performers</button>
+            <button class="tab" data-tab="wasted">Waste</button>
+            <button class="tab" data-tab="harvest">Harvest</button>
+          </div>
+          <div class="panel table-panel"><table><thead><tr><th>Term</th><th>Campaign</th><th>Match</th><th>Spend</th><th>Sales</th><th>Orders</th><th>ACOS</th><th>Action</th></tr></thead><tbody id="searchRows"></tbody></table></div>
+        </section>
+
+        <section id="section-targets" class="section">
+          <div class="page-header">
+            <h2>Targeting Report</h2>
+            <p>Keyword and product-target performance from the Amazon Ads targeting report.</p>
+          </div>
+          <div class="filter-bar period-filters" id="targetPeriodFilters">
+            <button class="filter active" data-period="last7">Last 7 Days</button>
+            <span id="targetPeriodLabel" class="count"></span>
+          </div>
+          <div class="tab-bar" id="targetTabs">
+            <button class="tab active" data-tab="top">Top Performers</button>
+            <button class="tab" data-tab="wasted">Waste</button>
+            <button class="tab" data-tab="harvest">Harvest</button>
+          </div>
+          <div class="panel table-panel"><table><thead><tr><th>Target</th><th>Campaign</th><th>Match</th><th>Spend</th><th>Sales</th><th>Orders</th><th>ACOS</th><th>ROAS</th></tr></thead><tbody id="targetRows"></tbody></table></div>
+        </section>
+
+        <section id="section-purchased" class="section">
+          <div class="page-header">
+            <h2>Purchased Products</h2>
+            <p>Purchased ASINs attributed to Sponsored Products clicks.</p>
+          </div>
+          <div class="panel table-panel"><table><thead><tr><th>Purchased ASIN</th><th>Advertised ASINs</th><th>Sales</th><th>Orders</th></tr></thead><tbody id="purchasedRows"></tbody></table></div>
+        </section>
+
+        <section id="section-sbvideo" class="section">
+          <div class="page-header">
+            <h2>Sponsored Brands & Videos</h2>
+            <p>SB/SBV performance, NTB contribution, and video completion signals.</p>
+          </div>
+          <div class="filter-bar period-filters" id="sbPeriodFilters">
+            <button class="filter active" data-period="last7">Last 7 Days</button>
+            <span id="sbPeriodLabel" class="count"></span>
+          </div>
+          <div class="tab-bar" id="sbTabs">
+            <button class="tab active" data-tab="top">Top Performers</button>
+            <button class="tab" data-tab="wasted">Waste</button>
+            <button class="tab" data-tab="harvest">Harvest</button>
+          </div>
+          <div class="kpi-grid" id="sbKpis"></div>
+          <div class="chart-grid">
+            <article class="panel"><div class="panel-head"><h3>SB Spend vs Sales</h3></div><div id="chartSbSpend" class="native-chart tall"></div></article>
+            <article class="panel"><div class="panel-head"><h3>New-to-Brand Percent</h3></div><div id="chartNtb" class="native-chart tall"></div></article>
+          </div>
+          <div class="panel table-panel"><table><thead><tr><th>Campaign</th><th>Spend</th><th>Sales</th><th>Orders</th><th>NTB Sales</th><th>NTB %</th><th>Completions</th><th>ROAS</th></tr></thead><tbody id="sbRows"></tbody></table></div>
+          <article class="panel approval-panel">
+            <div class="panel-head"><h3>Video Ideas From Current Signals</h3><span class="pill neutral">5 concepts</span></div>
+            <div id="videoIdeas" class="idea-grid"></div>
+          </article>
+        </section>
+
+        <section id="section-dayparting" class="section">
+          <div class="page-header">
+            <h2>Dayparting</h2>
+            <p>Hour and day signals for future bid and budget scheduling.</p>
+          </div>
+          <div id="hourSuggestions" class="type-grid"></div>
+          <article class="panel approval-panel">
+            <div class="panel-head">
+              <h3>Hourly Dayparting Container</h3>
+              <select id="daypartingDayFilter" class="filter-select" aria-label="Filter hourly dayparting by day">
+                <option value="ALL">All days</option>
+                <option value="Mon">Monday</option>
+                <option value="Tue">Tuesday</option>
+                <option value="Wed">Wednesday</option>
+                <option value="Thu">Thursday</option>
+                <option value="Fri">Friday</option>
+                <option value="Sat">Saturday</option>
+                <option value="Sun">Sunday</option>
+              </select>
+              <span class="pill watch">Last 14 days target</span>
+            </div>
+            <div id="hourRows" class="empty-state"></div>
+            <div id="hourResultRows" class="empty-state"></div>
+          </article>
+          <div class="chart-grid">
+            <article class="panel"><div class="panel-head"><h3>Average Spend and Sales by Day</h3></div><div id="chartDow" class="native-chart tall"></div></article>
+            <article class="panel"><div class="panel-head"><h3>Average ROAS by Day</h3></div><div id="chartDowRoas" class="native-chart tall"></div></article>
+          </div>
+          <div class="panel table-panel"><table><thead><tr><th>Day</th><th>Avg Spend</th><th>Avg Sales</th><th>Avg ROAS</th><th>Readout</th></tr></thead><tbody id="dowRows"></tbody></table></div>
+        </section>
+
+        <section id="section-bidopt" class="section">
+          <div class="page-header">
+            <h2>Bid Optimization</h2>
+            <p>Daily proposed bid changes. Approval is required before Amazon Ads writes are allowed.</p>
+          </div>
+          <div class="filter-bar period-filters" id="bidOptFilters">
+            <button class="filter active" data-window="24h">24 Hours</button>
+            <button class="filter" data-window="14d">14 Day</button>
+            <button class="filter" data-window="30d">30 Day</button>
+          </div>
+          <div id="bidOptCards" class="kpi-grid"></div>
+          <article class="panel approval-panel">
+            <div class="panel-head">
+              <h3>Pending Approval Queue</h3>
+              <span class="pill watch">Mark approval required</span>
+            </div>
+            <div id="bidOptGroups" class="group-list"></div>
+          </article>
+          <article class="panel approval-panel">
+            <div class="panel-head">
+              <h3>Executed Bid Groups and 24-Hour Reviews</h3>
+              <span class="pill neutral">Grouped change-log view</span>
+            </div>
+            <div id="bidExecutionGroups" class="group-list"></div>
+          </article>
+        </section>
+
+        <section id="section-h10" class="section">
+          <div class="page-header">
+            <h2>Hero Keywords</h2>
+            <p>Top keyword territories for each product, organic rank goals, and PPC bid context.</p>
+          </div>
+          <div id="h10Products" class="h10-grid"></div>
+          <div class="panel table-panel"><table><thead><tr><th>#</th><th>Keyword</th><th>Search Volume</th><th>Organic Rank</th><th>Sponsored Position</th><th>Current Bid</th><th>Campaign Use</th><th>Rank Goal</th><th>Action</th></tr></thead><tbody id="h10Rows"></tbody></table></div>
+        </section>
+
+        <section id="section-cannibalization" class="section">
+          <div class="page-header">
+            <h2>Cannibalization</h2>
+            <p>Search intent ownership, Hero ASIN assignment, and negative exact boundaries.</p>
+          </div>
+          <div id="cannibalCards" class="kpi-grid"></div>
+          <article class="panel approval-panel">
+            <div class="panel-head"><h3>Intent Ownership Map</h3><span class="pill watch">Approval required for negatives</span></div>
+            <div id="cannibalGroups" class="group-list"></div>
+          </article>
+          <div class="panel table-panel"><table><thead><tr><th>Search Intent</th><th>Hero ASIN</th><th>Competing Campaigns</th><th>Spend</th><th>Sales</th><th>Orders</th><th>Boundary Action</th></tr></thead><tbody id="cannibalRows"></tbody></table></div>
+        </section>
+
+        <section id="section-changelog" class="section">
+          <div class="page-header">
+            <h2>Change Log</h2>
+            <p>Executed changes and scheduled reviews used to suppress duplicate action items.</p>
+          </div>
+          <div class="filter-bar period-filters" id="changeLogFilters">
+            <button class="filter active" data-date="ALL">All Days</button>
+            <select id="changeLogDateSelect" class="filter-select" aria-label="Select change log day">
+              <option value="">Daily Filter</option>
+            </select>
+            <button class="filter" data-date="REVIEW7">7-Day Review Due</button>
+            <span id="changeLogPeriodLabel" class="count"></span>
+          </div>
+          <div id="changeGroups" class="group-list"></div>
+          <div class="panel table-panel fallback-table"><table><thead><tr><th>Date</th><th>Type</th><th>Entity</th><th>Detail</th><th>Result</th><th>By</th></tr></thead><tbody id="changeRows"></tbody></table></div>
+        </section>
+
+        <section id="section-sources" class="section">
+          <div class="page-header">
+            <h2>Sources</h2>
+            <p>Local files that feed this dashboard and the Amazon pull loop.</p>
+          </div>
+          <div id="sourceLinks" class="source-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="dashboard-data.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>
